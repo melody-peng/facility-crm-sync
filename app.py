@@ -31,7 +31,7 @@ def save(path, obj):
 
 def execute(actions):
     """Run a proposal's actions in order. `$new` is replaced with the id of the account created earlier."""
-    refs, log = {}, []
+    refs, log, created = {}, [], []
     for a in actions:
         fields = {k: (refs.get(v[1:], v) if isinstance(v, str) and v.startswith("$") else v)
                   for k, v in a["fields"].items()}
@@ -41,11 +41,37 @@ def execute(actions):
             if not new_id:
                 raise RuntimeError(f"create returned no account_id: {res}")
             refs[a["ref"]] = new_id
+            created.append(new_id)
             log.append(f"created {new_id}")
         elif a["op"] == "patch":
             crm.patch(a["account_id"], fields)
             log.append(f"patched {a['account_id']}: {', '.join(fields)}")
-    return log
+    return log, created
+
+
+def snapshot_before(actions):
+    """Current CRM values of every field a proposal will PATCH, so the change can be undone later."""
+    before = {}
+    for a in actions:
+        if a["op"] == "patch":
+            acc = crm.get_account(a["account_id"])
+            acc = acc.get("data", acc) if isinstance(acc.get("data"), dict) else acc
+            before.setdefault(a["account_id"], {}).update({f: acc.get(f, "") for f in a["fields"]})
+    return before
+
+
+def before_values(rec):
+    """Old values to restore on undo. Older decisions fall back to the CRM snapshot taken before any writes."""
+    if rec.get("before"):
+        return rec["before"]
+    snap = {a["account_id"]: a for a in load("data/crm_snapshot.json", [])}
+    out = {}
+    for a in rec["actions"]:
+        if a["op"] == "patch":
+            if a["account_id"] not in snap:
+                raise RuntimeError(f"no saved 'before' values for {a['account_id']}")
+            out.setdefault(a["account_id"], {}).update({f: snap[a["account_id"]].get(f, "") for f in a["fields"]})
+    return out
 
 
 TEMPLATE = r"""
@@ -132,20 +158,39 @@ form.act{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap
 </div></div>
 <div class="stats">
   <div class="stat"><b>{{pending_total}}</b><small>Awaiting review</small></div>
-  <div class="stat"><b>{{approved}}</b><small>Approved &amp; written</small></div>
-  <div class="stat"><b>{{rejected}}</b><small>Rejected</small></div>
+  <a class="stat" style="text-decoration:none" href="{{url_for('index', show='decided', f='approved')}}"><b>{{approved}}</b><small>Approved &amp; written →</small></a>
+  <a class="stat" style="text-decoration:none" href="{{url_for('index', show='decided', f='rejected')}}"><b>{{rejected}}</b><small>Rejected →</small></a>
   <div class="stat"><b>{{confident}}</b><small>Confident matches (no change)</small></div>
 </div>
 <main>
 {% if msg %}<div class="flash {{'err' if 'ERROR' in msg}}">{{msg}}</div>{% endif %}
 {% if show == 'decided' %}
-  {% for k, d in decided.items()|reverse %}
+  <div class="chips">
+    <a class="chip {{'on' if not hf}}" href="{{url_for('index', show='decided')}}">All<i>{{decided|length}}</i></a>
+    <a class="chip {{'on' if hf=='approved'}}" href="{{url_for('index', show='decided', f='approved')}}">Approved &amp; written<i>{{approved}}</i></a>
+    <a class="chip {{'on' if hf=='rejected'}}" href="{{url_for('index', show='decided', f='rejected')}}">Rejected<i>{{rejected}}</i></a>
+  </div>
+  {% set ns = namespace(n=0) %}
+  {% for k, d in decided.items()|reverse if not hf or d.decision == hf %}{% set ns.n = ns.n + 1 %}
   <div class="card"><div class="hist">
     <div><span class="tag t-{{d.type}}">{{labels.get(d.type, d.type)}}</span><h3>{{d.title}}</h3>
     {% if d.reason %}<p class="why">Reason: {{d.reason}}</p>{% endif %}</div>
     <div style="text-align:right"><span class="tag {{'pill-ok' if d.decision=='approved' else 'pill-no'}}">{{d.decision}}</span><div class="id" style="margin-top:6px">{{d.at.replace('T',' ')}}</div></div>
-  </div>{% if d.log %}<details><summary>API log</summary><pre>{{d.log|join('\n')}}</pre></details>{% endif %}</div>
-  {% else %}<div class="empty"><h2>No decisions yet</h2><p>Approve or reject items in the review queue.</p></div>{% endfor %}
+  </div>
+  {% if d.decision == 'approved' %}
+  <div class="box" style="margin-top:12px"><h4>What was written to the CRM</h4><table>
+    <tr><th>Call</th><th>Fields</th></tr>
+    {% for a in d.actions %}<tr><td>{{ 'POST new account' if a.op=='create' else 'PATCH ' ~ a.account_id }}</td><td>{% for f, v in a.fields.items() if f != 'note' %}<b>{{f}}</b>: {% if d.before and a.account_id in d.before %}<span style="color:#9b3a4c;text-decoration:line-through">{{d.before[a.account_id].get(f) or '—'}}</span> → {% endif %}<span style="color:#1f7a4d">{{v}}</span>{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>{% endfor %}
+  </table></div>{% endif %}
+  {% if d.log %}<details><summary>API log</summary><pre>{{d.log|join('\n')}}</pre></details>{% endif %}
+  <form class="act" method="post" action="{{url_for('undo')}}" onsubmit="return confirm('{{ 'Revert this change in the CRM and put it back in the queue?' if d.decision=='approved' else 'Put this back in the queue?' }}')">
+    <input type="hidden" name="key" value="{{k}}">
+    <button class="btn reject">↺ {{ 'Undo & reopen' if d.decision=='approved' else 'Reopen' }}</button>
+    {% if d.decision=='approved' %}<span class="why">Restores the old values in the CRM{% if d.actions|selectattr('op','equalto','create')|list %}; the created account is marked Inactive (no delete in the API){% endif %}.</span>{% endif %}
+  </form>
+  </div>
+  {% endfor %}
+  {% if ns.n == 0 %}<div class="empty"><h2>Nothing here yet</h2><p>Approve or reject items in the review queue.</p></div>{% endif %}
 {% else %}
   <div class="chips">
     <a class="chip {{'on' if not cur}}" href="{{url_for('index')}}">All<i>{{pending_total}}</i></a>
@@ -210,7 +255,7 @@ def index():
         approved=sum(1 for d in decided.values() if d["decision"] == "approved"),
         rejected=sum(1 for d in decided.values() if d["decision"] == "rejected"),
         confident=sum(1 for p in props if not p["actions"]), labels=LABELS, explain=EXPLAIN,
-        show=request.args.get("show"), msg=request.args.get("msg"))
+        show=request.args.get("show"), msg=request.args.get("msg"), hf=request.args.get("f", ""))
 
 
 @app.route("/decide", methods=["POST"])
@@ -224,15 +269,51 @@ def decide():
             return redirect(url_for("index", msg="Already decided"))
         rec = {"type": p["type"], "title": p["title"], "decision": decision,
                "reason": request.form.get("reason", ""), "at": dt.datetime.now().isoformat(timespec="seconds"),
-               "actions": p["actions"]}
+               "actions": p["actions"], "proposal": p}
         if decision == "approved":
             try:
-                rec["log"] = execute(p["actions"])
+                rec["before"] = snapshot_before(p["actions"])
+                rec["log"], rec["created"] = execute(p["actions"])
             except Exception as e:  # don't record a decision if the write failed
                 return redirect(url_for("index", msg=f"ERROR applying {p['title']}: {e}"))
         decided[key] = rec
         save(DECISIONS, decided)
     return redirect(url_for("index", type=request.form.get("type") or None, msg=f"{decision.upper()}: {p['title']}" + (f" — {'; '.join(rec.get('log', []))}" if rec.get("log") else "")))
+
+
+@app.route("/undo", methods=["POST"])
+def undo():
+    """Reopen a decision. For approved items, first revert the CRM: restore old field values and,
+    since the API has no delete, mark any account the approval created as Inactive."""
+    key = request.form["key"]
+    with lock:
+        decided = load(DECISIONS, {})
+        rec = decided.get(key)
+        if not rec:
+            return redirect(url_for("index", show="decided", msg="Nothing to undo"))
+        log = []
+        if rec["decision"] == "approved":
+            try:
+                for aid, fields in before_values(rec).items():
+                    crm.patch(aid, fields)
+                    log.append(f"restored {aid}: {', '.join(fields)}")
+                created = rec.get("created") or [l.split()[1] for l in rec.get("log", []) if l.startswith("created ")]
+                for cid in created:
+                    crm.patch(cid, {"status": "Inactive", "note": f"{dt.date.today()}: approval reverted in review app; account created in error, do not use."})
+                    log.append(f"deactivated created account {cid}")
+            except Exception as e:
+                return redirect(url_for("index", show="decided", msg=f"ERROR undoing {rec['title']}: {e}"))
+        props = load(PROPOSALS, [])
+        if not any(p["key"] == key for p in props):
+            props.append(rec.get("proposal") or {"key": key, "type": rec["type"], "title": rec["title"],
+                                                 "evidence": ["Reopened from history."], "actions": rec["actions"]})
+            save(PROPOSALS, props)
+        audit = load("data/undo_log.json", [])
+        audit.append({"key": key, "undone_at": dt.datetime.now().isoformat(timespec="seconds"), "original": rec, "revert_log": log})
+        save("data/undo_log.json", audit)
+        del decided[key]
+        save(DECISIONS, decided)
+    return redirect(url_for("index", msg=f"REOPENED: {rec['title']}" + (f" — {'; '.join(log)}" if log else "") + ". It is back in the queue."))
 
 
 if __name__ == "__main__":
