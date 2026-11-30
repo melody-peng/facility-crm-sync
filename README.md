@@ -6,6 +6,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 export CRM_TOKEN=<token>
 .venv/bin/python run_pipeline.py      # scrape + match → data/proposals.json
 .venv/bin/python app.py               # review UI at http://localhost:5050
+.venv/bin/python verify.py            # audit the LIVE CRM: billing SOP + nothing left undecided
 ```
 `scrape.py` pulls the website, `match.py` builds proposals, `app.py` is the review UI (the only code that writes to the CRM), `crm.py` is the API client, and `.github/workflows/daily-sync.yml` / `cron.txt` hold the schedule.
 
