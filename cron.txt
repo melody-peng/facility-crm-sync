@@ -1,0 +1,2 @@
+# Equivalent cron entry (local server):
+# 0 6 * * *  cd /opt/bellhaven-crm-sync && CRM_TOKEN=$(cat /etc/bellhaven/token) .venv/bin/python run_pipeline.py >> logs/sync.log 2>&1

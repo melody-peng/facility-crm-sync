@@ -1,0 +1,26 @@
+# Daily Bellhaven → CRM sync. Scrapes + matches and commits the new review queue.
+# Writes to the CRM only happen from the review app after a human approves.
+name: daily-bellhaven-sync
+on:
+  schedule:
+    - cron: "0 11 * * *"   # 11:00 UTC = 6/7am US Eastern, before reps start
+  workflow_dispatch:
+concurrency: bellhaven-sync   # never two runs at once
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python run_pipeline.py
+        env:
+          CRM_TOKEN: ${{ secrets.CRM_TOKEN }}
+      - name: Commit refreshed review queue (decisions.json is the idempotency ledger)
+        run: |
+          git config user.name "bellhaven-sync-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/locations.json data/proposals.json
+          git diff --cached --quiet || git commit -m "Daily sync $(date -u +%F)" && git push
