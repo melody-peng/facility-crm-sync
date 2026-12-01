@@ -15,14 +15,15 @@ import crm
 import match
 
 SNAPSHOT = "data/crm_snapshot.json"  # CRM as it was before any writes
-problems, ok = [], []
 
 
-def check(cond, good, bad):
-    (ok if cond else problems).append(good if cond else bad)
+def run():
+    """Return a dict with ok/problems lines and summary counts (used by the app and the CLI)."""
+    problems, ok = [], []
 
+    def check(cond, good, bad):
+        (ok if cond else problems).append(good if cond else bad)
 
-def main():
     before = {a["account_id"]: a for a in json.load(open(SNAPSHOT))}
     live = crm.all_accounts()
     by_id = {a["account_id"]: a for a in live}
@@ -74,11 +75,19 @@ def main():
     for p in undecided:
         problems.append(f"TODO     not yet decided: {p['title']}")
     confident = sum(1 for p in match.build(locations, live) if p["type"] == "confident_match")
+    bh_active = sum(1 for a in live if a["parent_id"] == crm.BELLHAVEN_PARENT and a["status"] == "Active"
+                    and not a.get("chow_current_account") and not a.get("duplicate_of_account"))
+    return {"ok": ok, "problems": problems, "failures": [p for p in problems if not p.startswith("TODO")], "correct": confident, "total": len(locations),
+            "undecided": len(undecided), "rejected": len(rejected), "records": len(live),
+            "bellhaven_active": bh_active}
 
-    print("\n".join(ok))
-    print("\n" + ("\n".join(problems) if problems else "No problems found."))
-    print(f"\nSummary: {confident}/{len(locations)} website locations correct in CRM · "
-          f"{len(undecided)} undecided · {len(rejected)} rejected · {len(problems)} problems")
+
+def main():
+    r = run()
+    print("\n".join(r["ok"]))
+    print("\n" + ("\n".join(r["problems"]) if r["problems"] else "No problems found."))
+    print(f"\nSummary: {r['correct']}/{r['total']} website locations correct in CRM · "
+          f"{r['undecided']} undecided · {r['rejected']} rejected · {len(r['problems'])} problems")
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ import threading
 from flask import Flask, redirect, render_template_string, request, url_for
 
 import crm
+import verify
 
 PROPOSALS = "data/proposals.json"
 DECISIONS = "data/decisions.json"
@@ -145,27 +146,53 @@ form.act{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap
 .reason:focus{outline:2px solid var(--yellow);border-color:var(--burgundy)}
 .empty{text-align:center;padding:60px 20px;background:var(--white);border:1px dashed var(--line);border-radius:18px}
 .empty h2{font-family:Lora,serif;color:var(--burgundy)}
+.done{border-radius:18px;padding:26px 28px;margin-bottom:16px;background:#dff2e7;border:1px solid #b9dcc6;color:#174d33}
+.done.todo{background:#fff7b8;border-color:#ece27a;color:#5b4a00}
+.done h2{font-family:Lora,serif;font-size:28px;margin:0 0 6px}
+.done .nums{display:flex;gap:28px;flex-wrap:wrap;margin-top:14px}.done .nums b{display:block;font-family:Lora,serif;font-size:26px}
+.done .nums small{font-size:12.5px;opacity:.8}
+.checks{list-style:none;padding:0;margin:0;font:13px ui-monospace,Menlo,monospace}.checks li{padding:4px 0;border-bottom:1px solid var(--line)}
 .hist{display:flex;gap:12px;align-items:center;justify-content:space-between}
 .pill-ok{background:#dff2e7;color:#17583a}.pill-no{background:#fbe1e7;color:#8a1730}
 @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero h1{font-size:26px}}
 </style></head><body>
 <div class="top"><div class="top-in">
   <div class="brand">Bellhaven<span>CRM Review</span></div>
-  <nav class="tabs"><a href="{{url_for('index')}}" class="{{'on' if show!='decided'}}">Review queue</a><a href="{{url_for('index', show='decided')}}" class="{{'on' if show=='decided'}}">History</a></nav>
+  <nav class="tabs"><a href="{{url_for('index')}}" class="{{'on' if show not in ('decided','check')}}">Review queue</a><a href="{{url_for('index', show='decided')}}" class="{{'on' if show=='decided'}}">History</a><a href="{{url_for('index', show='check')}}" class="{{'on' if show=='check'}}">Final check</a></nav>
 </div></div>
 <div class="hero"><div class="hero-in">
-  <h1>{{ 'Decision history' if show=='decided' else 'Confident matches' if show=='confident' else 'Proposed ownership changes' }}</h1>
+  <h1>{{ 'Final CRM check' if show=='check' else 'Decision history' if show=='decided' else 'Confident matches' if show=='confident' else 'Proposed ownership changes' }}</h1>
   <p>Each card compares the Bellhaven website to your CRM. Nothing is written until you approve it.</p>
 </div></div>
 <div class="stats">
-  <a class="stat" style="text-decoration:none" href="{{url_for('index')}}"><b>{{pending_total}}</b><small>Awaiting review →</small>{% if show in ('decided','confident') %}<span class="back">← Back to review list</span>{% endif %}</a>
+  <a class="stat" style="text-decoration:none" href="{{url_for('index')}}"><b>{{pending_total}}</b><small>Awaiting review →</small>{% if show in ('decided','confident','check') %}<span class="back">← Back to review list</span>{% endif %}</a>
   <a class="stat" style="text-decoration:none" href="{{url_for('index', show='decided', f='approved')}}"><b>{{approved}}</b><small>Approved &amp; written →</small></a>
   <a class="stat" style="text-decoration:none" href="{{url_for('index', show='decided', f='rejected')}}"><b>{{rejected}}</b><small>Rejected →</small></a>
   <a class="stat" style="text-decoration:none" href="{{url_for('index', show='confident')}}"><b>{{confident}}</b><small>Confident matches (no change) →</small></a>
 </div>
 <main>
 {% if msg %}<div class="flash {{'err' if 'ERROR' in msg}}">{{msg}}</div>{% endif %}
-{% if show == 'decided' %}
+{% if show == 'check' %}
+  {% if vr.error %}<div class="flash err">Could not run the check: {{vr.error}}</div>
+  {% else %}
+  {% set complete = not vr.failures and not vr.undecided %}
+  <div class="done {{'' if complete else 'todo'}}">
+    <h2>{{ 'Review complete ✓' if complete else 'Not complete yet' }}</h2>
+    <p style="margin:0">{{ 'The live CRM matches the Bellhaven website and follows the billing SOP.' if complete else 'The live CRM still has items to fix. See the list below.' }}</p>
+    <div class="nums">
+      <div><b>{{vr.correct}}/{{vr.total}}</b><small>website locations correct</small></div>
+      <div><b>{{vr.bellhaven_active}}</b><small>active Bellhaven accounts</small></div>
+      <div><b>{{vr.undecided}}</b><small>undecided</small></div>
+      <div><b>{{vr.rejected}}</b><small>rejected</small></div>
+      <div><b>{{vr.failures|length}}</b><small>SOP / data problems</small></div>
+      <div><b>{{vr.records}}</b><small>CRM records (nothing deleted)</small></div>
+    </div>
+  </div>
+  {% if vr.problems %}<div class="card"><h3>To fix</h3><ul class="checks">{% for l in vr.problems %}<li>{{l}}</li>{% endfor %}</ul></div>{% endif %}
+  <div class="card"><h3>Checks passed ({{vr.ok|length}})</h3><p class="why">Billing SOP on every parent change, change-of-ownership links, and duplicate pointers, read from the live CRM.</p>
+    <details><summary>Show all</summary><ul class="checks">{% for l in vr.ok %}<li>{{l}}</li>{% endfor %}</ul></details></div>
+  {% endif %}
+{% elif show == 'decided' %}
   <div class="chips">
     <a class="chip {{'on' if not hf}}" href="{{url_for('index', show='decided')}}">All<i>{{decided|length}}</i></a>
     <a class="chip {{'on' if hf=='approved'}}" href="{{url_for('index', show='decided', f='approved')}}">Approved &amp; written<i>{{approved}}</i></a>
@@ -224,7 +251,7 @@ form.act{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap
       <input class="reason" name="reason" placeholder="Reason (optional, saved to history)">
     </form>{% endif %}
   </div>
-  {% else %}<div class="empty"><h2>All caught up</h2><p>No pending proposals. Re-runs won't re-propose decided items.</p></div>{% endfor %}
+  {% else %}<div class="empty"><h2>All caught up</h2><p>No pending proposals. Re-runs won't re-propose decided items.</p>{% if show != 'confident' %}<p style="margin-top:18px"><a class="btn approve" style="text-decoration:none;display:inline-block" href="{{url_for('index', show='check')}}">Run final CRM check →</a></p>{% endif %}</div>{% endfor %}
 {% endif %}
 </main></body></html>
 """
@@ -254,13 +281,19 @@ def index():
         type_counts[p["type"]] = type_counts.get(p["type"], 0) + 1
     cur = request.args.get("type") or ""
     shown = [p for p in actionable if p["type"] == cur] if cur else actionable
+    vr = {}
+    if request.args.get("show") == "check":
+        try:
+            vr = verify.run()
+        except Exception as e:
+            vr = {"error": str(e)}
     if request.args.get("show") == "confident":
         shown = [p for p in props if not p["actions"]]
     return render_template_string(
         TEMPLATE, pending=shown, pending_total=len(actionable), decided=decided, type_counts=type_counts, cur=cur,
         approved=sum(1 for d in decided.values() if d["decision"] == "approved"),
         rejected=sum(1 for d in decided.values() if d["decision"] == "rejected"),
-        confident=sum(1 for p in props if not p["actions"]), labels=LABELS, explain=EXPLAIN,
+        confident=sum(1 for p in props if not p["actions"]), labels=LABELS, explain=EXPLAIN, vr=vr,
         show=request.args.get("show"), msg=request.args.get("msg"), hf=request.args.get("f", ""))
 
 
