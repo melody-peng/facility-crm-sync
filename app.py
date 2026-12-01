@@ -103,6 +103,7 @@ a{color:inherit}
 .stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
 .stat b{display:block;font-family:Lora,serif;font-size:30px;font-weight:600;color:var(--burgundy);line-height:1.1}
 .stat small{color:var(--muted);font-size:13px}
+.stat .back{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--yellow);color:var(--burgundy)}
 main{max-width:1080px;margin:0 auto;padding:24px 24px 80px}
 .flash{border-radius:12px;padding:12px 16px;margin-bottom:16px;background:#e8f4ec;border:1px solid #b9dcc6;color:#174d33;font-weight:500}
 .flash.err{background:#fbe9ed;border-color:#efb3c1;color:#8a1730}
@@ -157,7 +158,7 @@ form.act{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap
   <p>Each card compares the Bellhaven website to your CRM. Nothing is written until you approve it.</p>
 </div></div>
 <div class="stats">
-  <div class="stat"><b>{{pending_total}}</b><small>Awaiting review</small></div>
+  <a class="stat" style="text-decoration:none" href="{{url_for('index')}}"><b>{{pending_total}}</b><small>Awaiting review →</small>{% if show == 'decided' %}<span class="back">← Back to review list</span>{% endif %}</a>
   <a class="stat" style="text-decoration:none" href="{{url_for('index', show='decided', f='approved')}}"><b>{{approved}}</b><small>Approved &amp; written →</small></a>
   <a class="stat" style="text-decoration:none" href="{{url_for('index', show='decided', f='rejected')}}"><b>{{rejected}}</b><small>Rejected →</small></a>
   <div class="stat"><b>{{confident}}</b><small>Confident matches (no change)</small></div>
