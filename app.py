@@ -120,7 +120,7 @@ main{max-width:1080px;margin:0 auto;padding:24px 24px 80px}
 .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
 .t-chow{background:#fbe1e7;color:#8a1730}.t-reparent{background:#fff7b8;color:#5b4a00}
 .t-duplicate{background:#efe6f5;color:#5a2a78}.t-new_location{background:#dff2e7;color:#17583a}
-.t-not_on_website{background:#f0e9d9;color:#5a3b1c}.t-update{background:#e8eef9;color:#1e3a6e}
+.t-confident_match{background:#dff2e7;color:#17583a}.t-not_on_website{background:#f0e9d9;color:#5a3b1c}.t-update{background:#e8eef9;color:#1e3a6e}
 .sop{margin-top:12px;background:#fdf3f5;border:1px solid #f1c6d1;border-left:4px solid var(--raspberry);border-radius:10px;padding:10px 14px;font-size:14px}
 .sop b{color:var(--raspberry)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
@@ -154,14 +154,14 @@ form.act{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap
   <nav class="tabs"><a href="{{url_for('index')}}" class="{{'on' if show!='decided'}}">Review queue</a><a href="{{url_for('index', show='decided')}}" class="{{'on' if show=='decided'}}">History</a></nav>
 </div></div>
 <div class="hero"><div class="hero-in">
-  <h1>{{ 'Decision history' if show=='decided' else 'Proposed ownership changes' }}</h1>
+  <h1>{{ 'Decision history' if show=='decided' else 'Confident matches' if show=='confident' else 'Proposed ownership changes' }}</h1>
   <p>Each card compares the Bellhaven website to your CRM. Nothing is written until you approve it.</p>
 </div></div>
 <div class="stats">
-  <a class="stat" style="text-decoration:none" href="{{url_for('index')}}"><b>{{pending_total}}</b><small>Awaiting review →</small>{% if show == 'decided' %}<span class="back">← Back to review list</span>{% endif %}</a>
+  <a class="stat" style="text-decoration:none" href="{{url_for('index')}}"><b>{{pending_total}}</b><small>Awaiting review →</small>{% if show in ('decided','confident') %}<span class="back">← Back to review list</span>{% endif %}</a>
   <a class="stat" style="text-decoration:none" href="{{url_for('index', show='decided', f='approved')}}"><b>{{approved}}</b><small>Approved &amp; written →</small></a>
   <a class="stat" style="text-decoration:none" href="{{url_for('index', show='decided', f='rejected')}}"><b>{{rejected}}</b><small>Rejected →</small></a>
-  <div class="stat"><b>{{confident}}</b><small>Confident matches (no change)</small></div>
+  <a class="stat" style="text-decoration:none" href="{{url_for('index', show='confident')}}"><b>{{confident}}</b><small>Confident matches (no change) →</small></a>
 </div>
 <main>
 {% if msg %}<div class="flash {{'err' if 'ERROR' in msg}}">{{msg}}</div>{% endif %}
@@ -193,10 +193,11 @@ form.act{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap
   {% endfor %}
   {% if ns.n == 0 %}<div class="empty"><h2>Nothing here yet</h2><p>Approve or reject items in the review queue.</p></div>{% endif %}
 {% else %}
+  {% if show == 'confident' %}<div class="flash">These website locations already match a correct CRM account under Bellhaven, so there's nothing to approve. Shown here so you can spot-check the evidence.</div>{% else %}
   <div class="chips">
     <a class="chip {{'on' if not cur}}" href="{{url_for('index')}}">All<i>{{pending_total}}</i></a>
     {% for t, n in type_counts.items() %}<a class="chip {{'on' if cur==t}}" href="{{url_for('index', type=t)}}">{{labels.get(t,t)}}<i>{{n}}</i></a>{% endfor %}
-  </div>
+  </div>{% endif %}
   {% for p in pending %}
   <div class="card" id="{{p.key}}">
     <div class="head">
@@ -214,14 +215,14 @@ form.act{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap
         {% else %}<table>{% for f, v in p.actions[0].fields.items() if f!='note' %}<tr><td>{{f}}</td><td class="new">{{v}}</td></tr>{% endfor %}</table>{% endif %}
       </div>
     </div>
-    <details><summary>Exact API calls on approve</summary><pre>{% for a in p.actions %}{{ 'POST /accounts' if a.op=='create' else 'PATCH /accounts/' ~ a.account_id }}  {{a.fields|tojson}}
+    {% if show != 'confident' %}<details><summary>Exact API calls on approve</summary><pre>{% for a in p.actions %}{{ 'POST /accounts' if a.op=='create' else 'PATCH /accounts/' ~ a.account_id }}  {{a.fields|tojson}}
 {% endfor %}</pre></details>
     <form class="act" method="post" action="{{url_for('decide')}}">
       <input type="hidden" name="key" value="{{p.key}}"><input type="hidden" name="type" value="{{cur or ''}}">
       <button class="btn approve" name="decision" value="approved">✓ Approve &amp; write</button>
       <button class="btn reject" name="decision" value="rejected">Reject</button>
       <input class="reason" name="reason" placeholder="Reason (optional, saved to history)">
-    </form>
+    </form>{% endif %}
   </div>
   {% else %}<div class="empty"><h2>All caught up</h2><p>No pending proposals. Re-runs won't re-propose decided items.</p></div>{% endfor %}
 {% endif %}
@@ -230,8 +231,10 @@ form.act{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap
 
 
 LABELS = {"chow": "Change of ownership", "reparent": "Re-parent", "duplicate": "Duplicate",
-          "new_location": "New location", "not_on_website": "Not on website", "update": "Data fix"}
+          "new_location": "New location", "not_on_website": "Not on website", "update": "Data fix",
+          "confident_match": "Confident match"}
 EXPLAIN = {
+    "confident_match": "Same address, name, care type and Bellhaven parent as the website. Nothing to change.",
     "chow": "Has revenue AND outstanding AR, so the old account is preserved and linked to a new account via chow_current_account.",
     "reparent": "Website lists this as Bellhaven but the CRM parent is wrong. No billing hold, so the existing account moves.",
     "duplicate": "Another CRM account is the same facility. This copy is marked Inactive and pointed at the survivor.",
@@ -251,6 +254,8 @@ def index():
         type_counts[p["type"]] = type_counts.get(p["type"], 0) + 1
     cur = request.args.get("type") or ""
     shown = [p for p in actionable if p["type"] == cur] if cur else actionable
+    if request.args.get("show") == "confident":
+        shown = [p for p in props if not p["actions"]]
     return render_template_string(
         TEMPLATE, pending=shown, pending_total=len(actionable), decided=decided, type_counts=type_counts, cur=cur,
         approved=sum(1 for d in decided.values() if d["decision"] == "approved"),
