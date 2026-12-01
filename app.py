@@ -253,7 +253,17 @@ form.act{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap
   </div>
   {% else %}<div class="empty"><h2>All caught up</h2><p>No pending proposals. Re-runs won't re-propose decided items.</p>{% if show != 'confident' %}<p style="margin-top:18px"><a class="btn approve" style="text-decoration:none;display:inline-block" href="{{url_for('index', show='check')}}">Run final CRM check →</a></p>{% endif %}</div>{% endfor %}
 {% endif %}
-</main></body></html>
+</main>
+<script>
+// One click per decision: lock the card's buttons while the CRM write runs, so a slow API can't cause double submits.
+document.querySelectorAll('form[action$="/decide"]').forEach(f => f.addEventListener('submit', e => {
+  const b = e.submitter; if (f.dataset.busy) { e.preventDefault(); return; }
+  f.dataset.busy = 1;
+  if (b) { const h = document.createElement('input'); h.type = 'hidden'; h.name = b.name; h.value = b.value; f.appendChild(h);
+           b.textContent = b.value === 'approved' ? 'Writing to CRM…' : 'Saving…'; }
+  f.querySelectorAll('button').forEach(x => x.disabled = true);
+}));
+</script></body></html>
 """
 
 
