@@ -1,0 +1,1121 @@
+[
+  {
+    "key": "dup:0011AB44D05WLA9HTX",
+    "undone_at": "2026-12-01T11:05:19",
+    "original": {
+      "type": "duplicate",
+      "title": "Mark duplicate: Cedar Trail of Monroe \u2192 Bellhaven Gardens of Monroe",
+      "decision": "approved",
+      "reason": "",
+      "at": "2026-11-30T11:56:02",
+      "actions": [
+        {
+          "op": "patch",
+          "account_id": "0011AB44D05WLA9HTX",
+          "fields": {
+            "duplicate_of_account": "001U1750VLVJAGG1S5",
+            "status": "Inactive",
+            "note": "2026-11-30: duplicate of 001U1750VLVJAGG1S5 (Bellhaven Gardens of Monroe, 750 Stewart Rd). Parent left unchanged to preserve history."
+          }
+        }
+      ],
+      "proposal": {
+        "key": "dup:0011AB44D05WLA9HTX",
+        "type": "duplicate",
+        "title": "Mark duplicate: Cedar Trail of Monroe \u2192 Bellhaven Gardens of Monroe",
+        "location": {
+          "slug": "bellhaven-gardens-of-monroe",
+          "url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-gardens-of-monroe",
+          "name": "Bellhaven Gardens of Monroe",
+          "address": "750 Stewart Rd",
+          "city": "Monroe",
+          "state": "MI",
+          "zip": "48162",
+          "care_offerings": [
+            "Assisted Living"
+          ],
+          "phone": "(814) 412-2218",
+          "administrator": "Phil Mabry",
+          "page_notes": ""
+        },
+        "account": {
+          "account_id": "0011AB44D05WLA9HTX",
+          "name": "Cedar Trail of Monroe",
+          "parent_name": "Cedar Trail Communities (Parent Account)",
+          "billing_street": "750 Stewart Road",
+          "billing_city": "Monroe",
+          "billing_state": "MI",
+          "billing_zip": "48162",
+          "care_type": "Assisted Living",
+          "status": "Active",
+          "lifetime_revenue": 0,
+          "outstanding_ar": 0,
+          "chow_current_account": "",
+          "duplicate_of_account": "",
+          "note": ""
+        },
+        "survivor": {
+          "account_id": "001U1750VLVJAGG1S5",
+          "name": "Bellhaven Gardens of Monroe",
+          "parent_name": "Bellhaven Senior Living (Parent Account)",
+          "billing_street": "750 Stewart Rd",
+          "billing_city": "Monroe",
+          "billing_state": "MI",
+          "billing_zip": "48162",
+          "care_type": "Assisted Living",
+          "status": "Active",
+          "lifetime_revenue": 0,
+          "outstanding_ar": 0,
+          "chow_current_account": "",
+          "duplicate_of_account": "",
+          "note": ""
+        },
+        "evidence": [
+          "Website: Bellhaven Gardens of Monroe \u2014 750 Stewart Rd, Monroe, MI 48162 \u2014 Assisted Living (https://analyst-assessment-production.up.railway.app/communities/bellhaven-gardens-of-monroe)",
+          "Same facility as surviving account Bellhaven Gardens of Monroe (001U1750VLVJAGG1S5, parent: Bellhaven Senior Living (Parent Account)). Address: street match (100%), zip match; name similarity 54%",
+          "Loser parent: Cedar Trail Communities (Parent Account). About page: Bellhaven acquired Harborview (2025) and Cedar Trail communities (2026) \u2014 pre-acquisition records are stale.",
+          "Survivor chosen by: Bellhaven parent > has billing history > Active > closest name/address."
+        ],
+        "actions": [
+          {
+            "op": "patch",
+            "account_id": "0011AB44D05WLA9HTX",
+            "fields": {
+              "duplicate_of_account": "001U1750VLVJAGG1S5",
+              "status": "Inactive",
+              "note": "2026-11-30: duplicate of 001U1750VLVJAGG1S5 (Bellhaven Gardens of Monroe, 750 Stewart Rd). Parent left unchanged to preserve history."
+            }
+          }
+        ],
+        "generated": "2026-11-30"
+      },
+      "before": {
+        "0011AB44D05WLA9HTX": {
+          "duplicate_of_account": "",
+          "status": "Active",
+          "note": ""
+        }
+      },
+      "log": [
+        "patched 0011AB44D05WLA9HTX: duplicate_of_account, status, note"
+      ],
+      "created": []
+    },
+    "revert_log": [
+      "restored 0011AB44D05WLA9HTX: duplicate_of_account, status, note"
+    ]
+  },
+  {
+    "key": "gone:00116ETS45BL7DTQP7",
+    "undone_at": "2026-12-01T11:05:26",
+    "original": {
+      "type": "not_on_website",
+      "title": "Not on website: Bellhaven Care Center of Alliance",
+      "decision": "approved",
+      "reason": "",
+      "at": "2026-11-30T11:44:21",
+      "actions": [
+        {
+          "op": "patch",
+          "account_id": "00116ETS45BL7DTQP7",
+          "fields": {
+            "status": "Needs Review",
+            "note": "2026-11-30: not listed on Bellhaven website; possibly sold or closed \u2014 verify ownership."
+          }
+        }
+      ],
+      "log": [
+        "patched 00116ETS45BL7DTQP7: status, note"
+      ]
+    },
+    "revert_log": [
+      "restored 00116ETS45BL7DTQP7: status, note"
+    ]
+  },
+  {
+    "key": "chow:001A34WFSUYHCRBLFT",
+    "undone_at": "2026-12-01T11:45:47",
+    "original": {
+      "type": "chow",
+      "title": "CHOW: Bellhaven of Marietta (Cedar Trail Communities (Parent Account) \u2192 Bellhaven)",
+      "decision": "approved",
+      "reason": "",
+      "at": "2026-12-01T11:45:37",
+      "actions": [
+        {
+          "op": "create",
+          "ref": "new",
+          "fields": {
+            "name": "Bellhaven of Marietta",
+            "billing_street": "805 Colegate Dr",
+            "billing_city": "Marietta",
+            "billing_state": "OH",
+            "billing_zip": "45750",
+            "care_type": "Skilled Nursing",
+            "phone": "(614) 337-1967",
+            "parent_id": "0015QAPLGS3FVYEEEM",
+            "status": "Active",
+            "note": "2026-11-30: CHOW from Cedar Trail Communities (Parent Account). Prior account 001A34WFSUYHCRBLFT preserved for billing."
+          }
+        },
+        {
+          "op": "patch",
+          "account_id": "001A34WFSUYHCRBLFT",
+          "fields": {
+            "chow_current_account": "$new"
+          }
+        }
+      ],
+      "proposal": {
+        "key": "chow:001A34WFSUYHCRBLFT",
+        "type": "chow",
+        "title": "CHOW: Bellhaven of Marietta (Cedar Trail Communities (Parent Account) \u2192 Bellhaven)",
+        "location": {
+          "slug": "bellhaven-of-marietta",
+          "url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-marietta",
+          "name": "Bellhaven of Marietta",
+          "address": "805 Colegate Dr",
+          "city": "Marietta",
+          "state": "OH",
+          "zip": "45750",
+          "care_offerings": [
+            "Short-Term Rehabilitation & Nursing"
+          ],
+          "phone": "(614) 337-1967",
+          "administrator": "Rosa Dietz",
+          "page_notes": ""
+        },
+        "account": {
+          "account_id": "001A34WFSUYHCRBLFT",
+          "name": "Bellhaven of Marietta",
+          "parent_name": "Cedar Trail Communities (Parent Account)",
+          "billing_street": "805 Colegate Drive",
+          "billing_city": "Marietta",
+          "billing_state": "OH",
+          "billing_zip": "45750",
+          "care_type": "Skilled Nursing",
+          "status": "Active",
+          "lifetime_revenue": 51250,
+          "outstanding_ar": 3800,
+          "chow_current_account": "",
+          "duplicate_of_account": "",
+          "note": ""
+        },
+        "evidence": [
+          "Website: Bellhaven of Marietta \u2014 805 Colegate Dr, Marietta, OH 45750 \u2014 Short-Term Rehabilitation & Nursing (https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-marietta)",
+          "Matched CRM account Bellhaven of Marietta (001A34WFSUYHCRBLFT): Address: street match (100%), zip match; name similarity 100%",
+          "Current parent: Cedar Trail Communities (Parent Account). Website lists it as a Bellhaven community.",
+          "SOP: lifetime_revenue $51,250 > 0 AND outstanding_ar $3,800 > 0 \u2192 do NOT re-parent. Create new account under Bellhaven and set chow_current_account on old account."
+        ],
+        "actions": [
+          {
+            "op": "create",
+            "ref": "new",
+            "fields": {
+              "name": "Bellhaven of Marietta",
+              "billing_street": "805 Colegate Dr",
+              "billing_city": "Marietta",
+              "billing_state": "OH",
+              "billing_zip": "45750",
+              "care_type": "Skilled Nursing",
+              "phone": "(614) 337-1967",
+              "parent_id": "0015QAPLGS3FVYEEEM",
+              "status": "Active",
+              "note": "2026-11-30: CHOW from Cedar Trail Communities (Parent Account). Prior account 001A34WFSUYHCRBLFT preserved for billing."
+            }
+          },
+          {
+            "op": "patch",
+            "account_id": "001A34WFSUYHCRBLFT",
+            "fields": {
+              "chow_current_account": "$new"
+            }
+          }
+        ],
+        "generated": "2026-11-30"
+      },
+      "before": {
+        "001A34WFSUYHCRBLFT": {
+          "chow_current_account": ""
+        }
+      },
+      "log": [
+        "created 0017E7DF42855EB830",
+        "patched 001A34WFSUYHCRBLFT: chow_current_account"
+      ],
+      "created": [
+        "0017E7DF42855EB830"
+      ]
+    },
+    "revert_log": [
+      "restored 001A34WFSUYHCRBLFT: chow_current_account",
+      "deactivated created account 0017E7DF42855EB830"
+    ]
+  },
+  {
+    "key": "gone:00116ETS45BL7DTQP7",
+    "undone_at": "2026-12-01T11:45:53",
+    "original": {
+      "type": "not_on_website",
+      "title": "Not on website: Bellhaven Care Center of Alliance",
+      "decision": "approved",
+      "reason": "",
+      "at": "2026-12-01T11:44:31",
+      "actions": [
+        {
+          "op": "patch",
+          "account_id": "00116ETS45BL7DTQP7",
+          "fields": {
+            "status": "Needs Review",
+            "note": "2026-11-30: not listed on Bellhaven website; possibly sold or closed \u2014 verify ownership."
+          }
+        }
+      ],
+      "proposal": {
+        "key": "gone:00116ETS45BL7DTQP7",
+        "type": "not_on_website",
+        "title": "Not on website: Bellhaven Care Center of Alliance",
+        "account": {
+          "account_id": "00116ETS45BL7DTQP7",
+          "name": "Bellhaven Care Center of Alliance",
+          "parent_name": "Bellhaven Senior Living (Parent Account)",
+          "billing_street": "1785 Freshley Ave",
+          "billing_city": "Alliance",
+          "billing_state": "OH",
+          "billing_zip": "44601",
+          "care_type": "Skilled Nursing",
+          "status": "Active",
+          "lifetime_revenue": 0,
+          "outstanding_ar": 0,
+          "chow_current_account": "",
+          "duplicate_of_account": "",
+          "note": ""
+        },
+        "evidence": [
+          "CRM: Bellhaven Care Center of Alliance @ 1785 Freshley Ave, Alliance, OH 44601 is under Bellhaven",
+          "No matching community on the Bellhaven website (directory, homepage, or direct slug).",
+          "No other CRM account at this address and no evidence of a new owner \u2192 flag for human follow-up rather than guess a parent or deactivate."
+        ],
+        "actions": [
+          {
+            "op": "patch",
+            "account_id": "00116ETS45BL7DTQP7",
+            "fields": {
+              "status": "Needs Review",
+              "note": "2026-11-30: not listed on Bellhaven website; possibly sold or closed \u2014 verify ownership."
+            }
+          }
+        ],
+        "generated": "2026-11-30"
+      },
+      "before": {
+        "00116ETS45BL7DTQP7": {
+          "status": "Active",
+          "note": ""
+        }
+      },
+      "log": [
+        "patched 00116ETS45BL7DTQP7: status, note"
+      ],
+      "created": []
+    },
+    "revert_log": [
+      "restored 00116ETS45BL7DTQP7: status, note"
+    ]
+  },
+  {
+    "key": "fix:001LGFPBJY4N9MB6KL",
+    "undone_at": "2026-12-01T14:24:07",
+    "original": {
+      "type": "reparent",
+      "title": "Re-parent: Bellhaven Crossings of Lima",
+      "decision": "approved",
+      "reason": "",
+      "at": "2026-12-01T14:23:55",
+      "actions": [
+        {
+          "op": "patch",
+          "account_id": "001LGFPBJY4N9MB6KL",
+          "fields": {
+            "parent_id": "0015QAPLGS3FVYEEEM",
+            "note": "2026-11-30: re-parented from Harborview Care Group (Parent Account) to Bellhaven"
+          }
+        }
+      ],
+      "proposal": {
+        "key": "fix:001LGFPBJY4N9MB6KL",
+        "type": "reparent",
+        "title": "Re-parent: Bellhaven Crossings of Lima",
+        "location": {
+          "slug": "bellhaven-crossings-of-lima",
+          "url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-crossings-of-lima",
+          "name": "Bellhaven Crossings of Lima",
+          "address": "3115 N Cole St",
+          "city": "Lima",
+          "state": "OH",
+          "zip": "45801",
+          "care_offerings": [
+            "Assisted Living"
+          ],
+          "phone": "(231) 539-3617",
+          "administrator": "Tricia Fitch",
+          "page_notes": ""
+        },
+        "account": {
+          "account_id": "001LGFPBJY4N9MB6KL",
+          "name": "Bellhaven Crossings of Lima",
+          "parent_name": "Harborview Care Group (Parent Account)",
+          "billing_street": "3115 N Cole St",
+          "billing_city": "Lima",
+          "billing_state": "OH",
+          "billing_zip": "45801",
+          "care_type": "Assisted Living",
+          "status": "Active",
+          "lifetime_revenue": 47000,
+          "outstanding_ar": 0,
+          "chow_current_account": "",
+          "duplicate_of_account": "",
+          "note": ""
+        },
+        "evidence": [
+          "Website: Bellhaven Crossings of Lima \u2014 3115 N Cole St, Lima, OH 45801 \u2014 Assisted Living (https://analyst-assessment-production.up.railway.app/communities/bellhaven-crossings-of-lima)",
+          "Matched CRM account Bellhaven Crossings of Lima (001LGFPBJY4N9MB6KL): Address: street match (100%), zip match; name similarity 100%",
+          "Contacts: Nadia Sandoval <>",
+          "Current parent: Harborview Care Group (Parent Account). SOP check: revenue $47,000, AR $0 \u2192 not both > 0, so re-parent existing account directly."
+        ],
+        "changes": {
+          "parent_id": [
+            "001FJZYHR7MLFMNPLL",
+            "0015QAPLGS3FVYEEEM"
+          ]
+        },
+        "actions": [
+          {
+            "op": "patch",
+            "account_id": "001LGFPBJY4N9MB6KL",
+            "fields": {
+              "parent_id": "0015QAPLGS3FVYEEEM",
+              "note": "2026-11-30: re-parented from Harborview Care Group (Parent Account) to Bellhaven"
+            }
+          }
+        ],
+        "generated": "2026-11-30"
+      },
+      "before": {
+        "001LGFPBJY4N9MB6KL": {
+          "parent_id": "001FJZYHR7MLFMNPLL",
+          "note": ""
+        }
+      },
+      "log": [
+        "patched 001LGFPBJY4N9MB6KL: parent_id, note"
+      ],
+      "created": []
+    },
+    "revert_log": [
+      "restored 001LGFPBJY4N9MB6KL: parent_id, note"
+    ]
+  },
+  {
+    "key": "gone:001SXSF4ELF0Z2LGDM",
+    "undone_at": "2026-12-01T14:42:01",
+    "original": {
+      "type": "chow",
+      "title": "CHOW: Bellhaven of Sandusky \u2192 Millstone Care of Sandusky (Millstone Health Partners (Parent Account))",
+      "decision": "approved",
+      "reason": "",
+      "at": "2026-12-01T14:40:05",
+      "actions": [
+        {
+          "op": "patch",
+          "account_id": "001SXSF4ELF0Z2LGDM",
+          "fields": {
+            "chow_current_account": "0017JP8Z1UQ763BVK3"
+          }
+        }
+      ],
+      "proposal": {
+        "key": "gone:001SXSF4ELF0Z2LGDM",
+        "type": "chow",
+        "title": "CHOW: Bellhaven of Sandusky \u2192 Millstone Care of Sandusky (Millstone Health Partners (Parent Account))",
+        "account": {
+          "account_id": "001SXSF4ELF0Z2LGDM",
+          "name": "Bellhaven of Sandusky",
+          "parent_name": "Bellhaven Senior Living (Parent Account)",
+          "billing_street": "2715 Columbus Ave",
+          "billing_city": "Sandusky",
+          "billing_state": "OH",
+          "billing_zip": "44870",
+          "care_type": "Skilled Nursing",
+          "status": "Active",
+          "lifetime_revenue": 130000,
+          "outstanding_ar": 5200,
+          "chow_current_account": "",
+          "duplicate_of_account": "",
+          "note": ""
+        },
+        "evidence": [
+          "CRM: Bellhaven of Sandusky @ 2715 Columbus Ave, Sandusky, OH 44870 is under Bellhaven",
+          "No matching community on the Bellhaven website (directory, homepage, or direct slug).",
+          "Contacts: Frank Dietz <fdietz@bellhavenliving.com>",
+          "Another account exists at the same address: Millstone Care of Sandusky (0017JP8Z1UQ763BVK3) under Millstone Health Partners (Parent Account) \u2192 facility appears to have changed ownership.",
+          "SOP: revenue $130,000 and AR $5,200 both > 0 \u2192 leave old account as-is, point chow_current_account at the existing new-owner account (no need to create a second one)."
+        ],
+        "actions": [
+          {
+            "op": "patch",
+            "account_id": "001SXSF4ELF0Z2LGDM",
+            "fields": {
+              "chow_current_account": "0017JP8Z1UQ763BVK3"
+            }
+          }
+        ],
+        "generated": "2026-11-30"
+      },
+      "before": {
+        "001SXSF4ELF0Z2LGDM": {
+          "chow_current_account": ""
+        }
+      },
+      "log": [
+        "patched 001SXSF4ELF0Z2LGDM: chow_current_account"
+      ],
+      "created": []
+    },
+    "revert_log": [
+      "restored 001SXSF4ELF0Z2LGDM: chow_current_account"
+    ]
+  },
+  {
+    "key": "gone:0016PVXH4B25HWR7QE",
+    "undone_at": "2026-12-01T14:42:07",
+    "original": {
+      "type": "not_on_website",
+      "title": "Not on website: Bellhaven of Coldwater",
+      "decision": "approved",
+      "reason": "",
+      "at": "2026-12-01T14:39:19",
+      "actions": [
+        {
+          "op": "patch",
+          "account_id": "0016PVXH4B25HWR7QE",
+          "fields": {
+            "status": "Needs Review",
+            "note": "2026-11-30: not listed on Bellhaven website; possibly sold or closed \u2014 verify ownership."
+          }
+        }
+      ],
+      "proposal": {
+        "key": "gone:0016PVXH4B25HWR7QE",
+        "type": "not_on_website",
+        "title": "Not on website: Bellhaven of Coldwater",
+        "account": {
+          "account_id": "0016PVXH4B25HWR7QE",
+          "name": "Bellhaven of Coldwater",
+          "parent_name": "Bellhaven Senior Living (Parent Account)",
+          "billing_street": "90 N Michigan Ave",
+          "billing_city": "Coldwater",
+          "billing_state": "MI",
+          "billing_zip": "49036",
+          "care_type": "Assisted Living",
+          "status": "Active",
+          "lifetime_revenue": 0,
+          "outstanding_ar": 0,
+          "chow_current_account": "",
+          "duplicate_of_account": "",
+          "note": ""
+        },
+        "evidence": [
+          "CRM: Bellhaven of Coldwater @ 90 N Michigan Ave, Coldwater, MI 49036 is under Bellhaven",
+          "No matching community on the Bellhaven website (directory, homepage, or direct slug).",
+          "No other CRM account at this address and no evidence of a new owner \u2192 flag for human follow-up rather than guess a parent or deactivate."
+        ],
+        "actions": [
+          {
+            "op": "patch",
+            "account_id": "0016PVXH4B25HWR7QE",
+            "fields": {
+              "status": "Needs Review",
+              "note": "2026-11-30: not listed on Bellhaven website; possibly sold or closed \u2014 verify ownership."
+            }
+          }
+        ],
+        "generated": "2026-11-30"
+      },
+      "before": {
+        "0016PVXH4B25HWR7QE": {
+          "status": "Active",
+          "note": ""
+        }
+      },
+      "log": [
+        "patched 0016PVXH4B25HWR7QE: status, note"
+      ],
+      "created": []
+    },
+    "revert_log": [
+      "restored 0016PVXH4B25HWR7QE: status, note"
+    ]
+  },
+  {
+    "key": "new:bellhaven-of-batavia",
+    "undone_at": "2026-12-01T14:42:16",
+    "original": {
+      "type": "new_location",
+      "title": "Create account: Bellhaven of Batavia",
+      "decision": "approved",
+      "reason": "",
+      "at": "2026-12-01T14:39:02",
+      "actions": [
+        {
+          "op": "create",
+          "ref": "new",
+          "fields": {
+            "name": "Bellhaven of Batavia",
+            "billing_street": "2000 Hospital Dr",
+            "billing_city": "Batavia",
+            "billing_state": "OH",
+            "billing_zip": "45103",
+            "care_type": "Skilled Nursing",
+            "phone": "(231) 698-3092",
+            "parent_id": "0015QAPLGS3FVYEEEM",
+            "status": "Active",
+            "note": "Created 2026-11-30 from Bellhaven website (https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-batavia)."
+          }
+        }
+      ],
+      "proposal": {
+        "key": "new:bellhaven-of-batavia",
+        "type": "new_location",
+        "title": "Create account: Bellhaven of Batavia",
+        "location": {
+          "slug": "bellhaven-of-batavia",
+          "url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-batavia",
+          "name": "Bellhaven of Batavia",
+          "address": "2000 Hospital Dr",
+          "city": "Batavia",
+          "state": "OH",
+          "zip": "45103",
+          "care_offerings": [
+            "Short-Term Rehabilitation & Nursing"
+          ],
+          "phone": "(231) 698-3092",
+          "administrator": "Elaine Lindqvist",
+          "page_notes": ""
+        },
+        "evidence": [
+          "Website: Bellhaven of Batavia \u2014 2000 Hospital Dr, Batavia, OH 45103 \u2014 Short-Term Rehabilitation & Nursing (https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-batavia)",
+          "No CRM account found at this address (street number + street + zip/city)."
+        ],
+        "actions": [
+          {
+            "op": "create",
+            "ref": "new",
+            "fields": {
+              "name": "Bellhaven of Batavia",
+              "billing_street": "2000 Hospital Dr",
+              "billing_city": "Batavia",
+              "billing_state": "OH",
+              "billing_zip": "45103",
+              "care_type": "Skilled Nursing",
+              "phone": "(231) 698-3092",
+              "parent_id": "0015QAPLGS3FVYEEEM",
+              "status": "Active",
+              "note": "Created 2026-11-30 from Bellhaven website (https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-batavia)."
+            }
+          }
+        ],
+        "generated": "2026-11-30"
+      },
+      "before": {},
+      "log": [
+        "created 001819AAB6341EEA02"
+      ],
+      "created": [
+        "001819AAB6341EEA02"
+      ]
+    },
+    "revert_log": [
+      "deactivated created account 001819AAB6341EEA02"
+    ]
+  },
+  {
+    "key": "fix:001RJ0D7Z5MAZN5HX5",
+    "undone_at": "2026-12-01T14:42:26",
+    "original": {
+      "type": "update",
+      "title": "Fix: Bellhaven Health Care Center of Ashland",
+      "decision": "approved",
+      "reason": "",
+      "at": "2026-12-01T14:38:39",
+      "actions": [
+        {
+          "op": "patch",
+          "account_id": "001RJ0D7Z5MAZN5HX5",
+          "fields": {
+            "name": "Bellhaven Healthcare Centre of Ashland",
+            "note": "2026-11-30: renamed from 'Bellhaven Health Care Center of Ashland'"
+          }
+        }
+      ],
+      "proposal": {
+        "key": "fix:001RJ0D7Z5MAZN5HX5",
+        "type": "update",
+        "title": "Fix: Bellhaven Health Care Center of Ashland",
+        "location": {
+          "slug": "bellhaven-healthcare-centre-of-ashland",
+          "url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-healthcare-centre-of-ashland",
+          "name": "Bellhaven Healthcare Centre of Ashland",
+          "address": "1631 Claremont Ave",
+          "city": "Ashland",
+          "state": "OH",
+          "zip": "44805",
+          "care_offerings": [
+            "Short-Term Rehabilitation & Nursing"
+          ],
+          "phone": "(517) 314-5115",
+          "administrator": "Carla Okafor",
+          "page_notes": ""
+        },
+        "account": {
+          "account_id": "001RJ0D7Z5MAZN5HX5",
+          "name": "Bellhaven Health Care Center of Ashland",
+          "parent_name": "Bellhaven Senior Living (Parent Account)",
+          "billing_street": "1631 Claremont Ave",
+          "billing_city": "Ashland",
+          "billing_state": "OH",
+          "billing_zip": "44805",
+          "care_type": "Skilled Nursing",
+          "status": "Active",
+          "lifetime_revenue": 0,
+          "outstanding_ar": 0,
+          "chow_current_account": "",
+          "duplicate_of_account": "",
+          "note": ""
+        },
+        "evidence": [
+          "Website: Bellhaven Healthcare Centre of Ashland \u2014 1631 Claremont Ave, Ashland, OH 44805 \u2014 Short-Term Rehabilitation & Nursing (https://analyst-assessment-production.up.railway.app/communities/bellhaven-healthcare-centre-of-ashland)",
+          "Matched CRM account Bellhaven Health Care Center of Ashland (001RJ0D7Z5MAZN5HX5): Address: street match (100%), zip match; name similarity 100%",
+          "Contacts: Carla Okafor <cokafor@bellhavenliving.com>"
+        ],
+        "changes": {
+          "name": [
+            "Bellhaven Health Care Center of Ashland",
+            "Bellhaven Healthcare Centre of Ashland"
+          ]
+        },
+        "actions": [
+          {
+            "op": "patch",
+            "account_id": "001RJ0D7Z5MAZN5HX5",
+            "fields": {
+              "name": "Bellhaven Healthcare Centre of Ashland",
+              "note": "2026-11-30: renamed from 'Bellhaven Health Care Center of Ashland'"
+            }
+          }
+        ],
+        "generated": "2026-11-30"
+      },
+      "before": {
+        "001RJ0D7Z5MAZN5HX5": {
+          "name": "Bellhaven Health Care Center of Ashland",
+          "note": ""
+        }
+      },
+      "log": [
+        "patched 001RJ0D7Z5MAZN5HX5: name, note"
+      ],
+      "created": []
+    },
+    "revert_log": [
+      "restored 001RJ0D7Z5MAZN5HX5: name, note"
+    ]
+  },
+  {
+    "key": "dup:00159PL81N38KM4FHM",
+    "undone_at": "2026-12-01T14:42:33",
+    "original": {
+      "type": "duplicate",
+      "title": "Mark duplicate: Monroe Gardens Care Center \u2192 Bellhaven Gardens of Monroe",
+      "decision": "approved",
+      "reason": "",
+      "at": "2026-12-01T14:38:21",
+      "actions": [
+        {
+          "op": "patch",
+          "account_id": "00159PL81N38KM4FHM",
+          "fields": {
+            "duplicate_of_account": "001U1750VLVJAGG1S5",
+            "status": "Inactive",
+            "note": "2026-11-30: duplicate of 001U1750VLVJAGG1S5 (Bellhaven Gardens of Monroe, 750 Stewart Rd). Parent left unchanged to preserve history."
+          }
+        }
+      ],
+      "proposal": {
+        "key": "dup:00159PL81N38KM4FHM",
+        "type": "duplicate",
+        "title": "Mark duplicate: Monroe Gardens Care Center \u2192 Bellhaven Gardens of Monroe",
+        "location": {
+          "slug": "bellhaven-gardens-of-monroe",
+          "url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-gardens-of-monroe",
+          "name": "Bellhaven Gardens of Monroe",
+          "address": "750 Stewart Rd",
+          "city": "Monroe",
+          "state": "MI",
+          "zip": "48162",
+          "care_offerings": [
+            "Assisted Living"
+          ],
+          "phone": "(814) 412-2218",
+          "administrator": "Phil Mabry",
+          "page_notes": ""
+        },
+        "account": {
+          "account_id": "00159PL81N38KM4FHM",
+          "name": "Monroe Gardens Care Center",
+          "parent_name": "Harborview Care Group (Parent Account)",
+          "billing_street": "750 Stewart Rd",
+          "billing_city": "Monroe",
+          "billing_state": "MI",
+          "billing_zip": "48162",
+          "care_type": "Assisted Living",
+          "status": "Active",
+          "lifetime_revenue": 0,
+          "outstanding_ar": 0,
+          "chow_current_account": "",
+          "duplicate_of_account": "",
+          "note": ""
+        },
+        "survivor": {
+          "account_id": "001U1750VLVJAGG1S5",
+          "name": "Bellhaven Gardens of Monroe",
+          "parent_name": "Bellhaven Senior Living (Parent Account)",
+          "billing_street": "750 Stewart Rd",
+          "billing_city": "Monroe",
+          "billing_state": "MI",
+          "billing_zip": "48162",
+          "care_type": "Assisted Living",
+          "status": "Active",
+          "lifetime_revenue": 0,
+          "outstanding_ar": 0,
+          "chow_current_account": "",
+          "duplicate_of_account": "",
+          "note": ""
+        },
+        "evidence": [
+          "Website: Bellhaven Gardens of Monroe \u2014 750 Stewart Rd, Monroe, MI 48162 \u2014 Assisted Living (https://analyst-assessment-production.up.railway.app/communities/bellhaven-gardens-of-monroe)",
+          "Same facility as surviving account Bellhaven Gardens of Monroe (001U1750VLVJAGG1S5, parent: Bellhaven Senior Living (Parent Account)). Address: street match (100%), zip match; name similarity 68%",
+          "Loser parent: Harborview Care Group (Parent Account). About page: Bellhaven acquired Harborview (2025) and Cedar Trail communities (2026) \u2014 pre-acquisition records are stale.",
+          "Survivor chosen by: Bellhaven parent > has billing history > Active > closest name/address."
+        ],
+        "actions": [
+          {
+            "op": "patch",
+            "account_id": "00159PL81N38KM4FHM",
+            "fields": {
+              "duplicate_of_account": "001U1750VLVJAGG1S5",
+              "status": "Inactive",
+              "note": "2026-11-30: duplicate of 001U1750VLVJAGG1S5 (Bellhaven Gardens of Monroe, 750 Stewart Rd). Parent left unchanged to preserve history."
+            }
+          }
+        ],
+        "generated": "2026-11-30"
+      },
+      "before": {
+        "00159PL81N38KM4FHM": {
+          "duplicate_of_account": "",
+          "status": "Active",
+          "note": ""
+        }
+      },
+      "log": [
+        "patched 00159PL81N38KM4FHM: duplicate_of_account, status, note"
+      ],
+      "created": []
+    },
+    "revert_log": [
+      "restored 00159PL81N38KM4FHM: duplicate_of_account, status, note"
+    ]
+  },
+  {
+    "key": "fix:001LGFPBJY4N9MB6KL",
+    "undone_at": "2026-12-01T14:42:52",
+    "original": {
+      "type": "reparent",
+      "title": "Re-parent: Bellhaven Crossings of Lima",
+      "decision": "approved",
+      "reason": "",
+      "at": "2026-12-01T14:37:53",
+      "actions": [
+        {
+          "op": "patch",
+          "account_id": "001LGFPBJY4N9MB6KL",
+          "fields": {
+            "parent_id": "0015QAPLGS3FVYEEEM",
+            "note": "2026-11-30: re-parented from Harborview Care Group (Parent Account) to Bellhaven"
+          }
+        }
+      ],
+      "proposal": {
+        "key": "fix:001LGFPBJY4N9MB6KL",
+        "type": "reparent",
+        "title": "Re-parent: Bellhaven Crossings of Lima",
+        "location": {
+          "slug": "bellhaven-crossings-of-lima",
+          "url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-crossings-of-lima",
+          "name": "Bellhaven Crossings of Lima",
+          "address": "3115 N Cole St",
+          "city": "Lima",
+          "state": "OH",
+          "zip": "45801",
+          "care_offerings": [
+            "Assisted Living"
+          ],
+          "phone": "(231) 539-3617",
+          "administrator": "Tricia Fitch",
+          "page_notes": ""
+        },
+        "account": {
+          "account_id": "001LGFPBJY4N9MB6KL",
+          "name": "Bellhaven Crossings of Lima",
+          "parent_name": "Harborview Care Group (Parent Account)",
+          "billing_street": "3115 N Cole St",
+          "billing_city": "Lima",
+          "billing_state": "OH",
+          "billing_zip": "45801",
+          "care_type": "Assisted Living",
+          "status": "Active",
+          "lifetime_revenue": 47000,
+          "outstanding_ar": 0,
+          "chow_current_account": "",
+          "duplicate_of_account": "",
+          "note": ""
+        },
+        "evidence": [
+          "Website: Bellhaven Crossings of Lima \u2014 3115 N Cole St, Lima, OH 45801 \u2014 Assisted Living (https://analyst-assessment-production.up.railway.app/communities/bellhaven-crossings-of-lima)",
+          "Matched CRM account Bellhaven Crossings of Lima (001LGFPBJY4N9MB6KL): Address: street match (100%), zip match; name similarity 100%",
+          "Contacts: Nadia Sandoval <>",
+          "Current parent: Harborview Care Group (Parent Account). SOP check: revenue $47,000, AR $0 \u2192 not both > 0, so re-parent existing account directly."
+        ],
+        "changes": {
+          "parent_id": [
+            "001FJZYHR7MLFMNPLL",
+            "0015QAPLGS3FVYEEEM"
+          ]
+        },
+        "actions": [
+          {
+            "op": "patch",
+            "account_id": "001LGFPBJY4N9MB6KL",
+            "fields": {
+              "parent_id": "0015QAPLGS3FVYEEEM",
+              "note": "2026-11-30: re-parented from Harborview Care Group (Parent Account) to Bellhaven"
+            }
+          }
+        ],
+        "generated": "2026-11-30"
+      },
+      "before": {
+        "001LGFPBJY4N9MB6KL": {
+          "parent_id": "001FJZYHR7MLFMNPLL",
+          "note": ""
+        }
+      },
+      "log": [
+        "patched 001LGFPBJY4N9MB6KL: parent_id, note"
+      ],
+      "created": []
+    },
+    "revert_log": [
+      "restored 001LGFPBJY4N9MB6KL: parent_id, note"
+    ]
+  },
+  {
+    "key": "new:bellhaven-of-batavia",
+    "undone_at": "2026-12-01T15:03:36",
+    "original": {
+      "type": "new_location",
+      "title": "Create account: Bellhaven of Batavia",
+      "decision": "approved",
+      "reason": "",
+      "at": "2026-12-01T15:03:28",
+      "actions": [
+        {
+          "op": "create",
+          "ref": "new",
+          "fields": {
+            "name": "Bellhaven of Batavia",
+            "billing_street": "2000 Hospital Dr",
+            "billing_city": "Batavia",
+            "billing_state": "OH",
+            "billing_zip": "45103",
+            "care_type": "Skilled Nursing",
+            "phone": "(231) 698-3092",
+            "parent_id": "0015QAPLGS3FVYEEEM",
+            "status": "Active",
+            "note": "Created 2026-11-30 from Bellhaven website (https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-batavia)."
+          }
+        }
+      ],
+      "proposal": {
+        "key": "new:bellhaven-of-batavia",
+        "type": "new_location",
+        "title": "Create account: Bellhaven of Batavia",
+        "location": {
+          "slug": "bellhaven-of-batavia",
+          "url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-batavia",
+          "name": "Bellhaven of Batavia",
+          "address": "2000 Hospital Dr",
+          "city": "Batavia",
+          "state": "OH",
+          "zip": "45103",
+          "care_offerings": [
+            "Short-Term Rehabilitation & Nursing"
+          ],
+          "phone": "(231) 698-3092",
+          "administrator": "Elaine Lindqvist",
+          "page_notes": ""
+        },
+        "evidence": [
+          "Website: Bellhaven of Batavia \u2014 2000 Hospital Dr, Batavia, OH 45103 \u2014 Short-Term Rehabilitation & Nursing (https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-batavia)",
+          "No CRM account found at this address (street number + street + zip/city)."
+        ],
+        "actions": [
+          {
+            "op": "create",
+            "ref": "new",
+            "fields": {
+              "name": "Bellhaven of Batavia",
+              "billing_street": "2000 Hospital Dr",
+              "billing_city": "Batavia",
+              "billing_state": "OH",
+              "billing_zip": "45103",
+              "care_type": "Skilled Nursing",
+              "phone": "(231) 698-3092",
+              "parent_id": "0015QAPLGS3FVYEEEM",
+              "status": "Active",
+              "note": "Created 2026-11-30 from Bellhaven website (https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-batavia)."
+            }
+          }
+        ],
+        "generated": "2026-11-30"
+      },
+      "before": {},
+      "log": [
+        "reactivated 001819AAB6341EEA02 (created by an earlier, undone approval)"
+      ],
+      "created": [
+        "001819AAB6341EEA02"
+      ]
+    },
+    "revert_log": [
+      "deactivated created account 001819AAB6341EEA02"
+    ]
+  },
+  {
+    "key": "dup:00159PL81N38KM4FHM",
+    "undone_at": "2026-12-01T15:05:49",
+    "original": {
+      "type": "duplicate",
+      "title": "Mark duplicate: Monroe Gardens Care Center \u2192 Bellhaven Gardens of Monroe",
+      "decision": "approved",
+      "reason": "",
+      "at": "2026-12-01T14:42:46",
+      "actions": [
+        {
+          "op": "patch",
+          "account_id": "00159PL81N38KM4FHM",
+          "fields": {
+            "duplicate_of_account": "001U1750VLVJAGG1S5",
+            "status": "Inactive",
+            "note": "2026-11-30: duplicate of 001U1750VLVJAGG1S5 (Bellhaven Gardens of Monroe, 750 Stewart Rd). Parent left unchanged to preserve history."
+          }
+        }
+      ],
+      "proposal": {
+        "key": "dup:00159PL81N38KM4FHM",
+        "type": "duplicate",
+        "title": "Mark duplicate: Monroe Gardens Care Center \u2192 Bellhaven Gardens of Monroe",
+        "location": {
+          "slug": "bellhaven-gardens-of-monroe",
+          "url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-gardens-of-monroe",
+          "name": "Bellhaven Gardens of Monroe",
+          "address": "750 Stewart Rd",
+          "city": "Monroe",
+          "state": "MI",
+          "zip": "48162",
+          "care_offerings": [
+            "Assisted Living"
+          ],
+          "phone": "(814) 412-2218",
+          "administrator": "Phil Mabry",
+          "page_notes": ""
+        },
+        "account": {
+          "account_id": "00159PL81N38KM4FHM",
+          "name": "Monroe Gardens Care Center",
+          "parent_name": "Harborview Care Group (Parent Account)",
+          "billing_street": "750 Stewart Rd",
+          "billing_city": "Monroe",
+          "billing_state": "MI",
+          "billing_zip": "48162",
+          "care_type": "Assisted Living",
+          "status": "Active",
+          "lifetime_revenue": 0,
+          "outstanding_ar": 0,
+          "chow_current_account": "",
+          "duplicate_of_account": "",
+          "note": ""
+        },
+        "survivor": {
+          "account_id": "001U1750VLVJAGG1S5",
+          "name": "Bellhaven Gardens of Monroe",
+          "parent_name": "Bellhaven Senior Living (Parent Account)",
+          "billing_street": "750 Stewart Rd",
+          "billing_city": "Monroe",
+          "billing_state": "MI",
+          "billing_zip": "48162",
+          "care_type": "Assisted Living",
+          "status": "Active",
+          "lifetime_revenue": 0,
+          "outstanding_ar": 0,
+          "chow_current_account": "",
+          "duplicate_of_account": "",
+          "note": ""
+        },
+        "evidence": [
+          "Website: Bellhaven Gardens of Monroe \u2014 750 Stewart Rd, Monroe, MI 48162 \u2014 Assisted Living (https://analyst-assessment-production.up.railway.app/communities/bellhaven-gardens-of-monroe)",
+          "Same facility as surviving account Bellhaven Gardens of Monroe (001U1750VLVJAGG1S5, parent: Bellhaven Senior Living (Parent Account)). Address: street match (100%), zip match; name similarity 68%",
+          "Loser parent: Harborview Care Group (Parent Account). About page: Bellhaven acquired Harborview (2025) and Cedar Trail communities (2026) \u2014 pre-acquisition records are stale.",
+          "Survivor chosen by: Bellhaven parent > has billing history > Active > closest name/address."
+        ],
+        "actions": [
+          {
+            "op": "patch",
+            "account_id": "00159PL81N38KM4FHM",
+            "fields": {
+              "duplicate_of_account": "001U1750VLVJAGG1S5",
+              "status": "Inactive",
+              "note": "2026-11-30: duplicate of 001U1750VLVJAGG1S5 (Bellhaven Gardens of Monroe, 750 Stewart Rd). Parent left unchanged to preserve history."
+            }
+          }
+        ],
+        "generated": "2026-11-30"
+      },
+      "before": {
+        "00159PL81N38KM4FHM": {
+          "duplicate_of_account": "",
+          "status": "Active",
+          "note": ""
+        }
+      },
+      "log": [
+        "patched 00159PL81N38KM4FHM: duplicate_of_account, status, note"
+      ],
+      "created": []
+    },
+    "revert_log": [
+      "restored 00159PL81N38KM4FHM: duplicate_of_account, status, note"
+    ]
+  }
+]

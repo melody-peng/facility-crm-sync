@@ -2,3 +2,7 @@
 __pycache__/
 *.tmp
 .env
+.DS_Store
+.vscode/
+app.log
+logs/

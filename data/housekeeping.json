@@ -1,0 +1,102 @@
+{
+  "dup:0017E7DF42855EB830": {
+    "type": "duplicate",
+    "title": "Mark duplicate: Bellhaven of Marietta \u2192 Bellhaven of Marietta",
+    "decision": "approved",
+    "reason": "",
+    "at": "2026-12-01T15:04:13",
+    "actions": [
+      {
+        "op": "patch",
+        "account_id": "0017E7DF42855EB830",
+        "fields": {
+          "duplicate_of_account": "001A93908AB98C1936",
+          "status": "Inactive",
+          "note": "2026-12-01: approval reverted in review app; account created in error, do not use. | 2026-12-01: duplicate of 001A93908AB98C1936 (Bellhaven of Marietta, 805 Colegate Dr). Parent left unchanged to preserve history."
+        }
+      }
+    ],
+    "proposal": {
+      "key": "dup:0017E7DF42855EB830",
+      "type": "duplicate",
+      "title": "Mark duplicate: Bellhaven of Marietta \u2192 Bellhaven of Marietta",
+      "location": {
+        "slug": "bellhaven-of-marietta",
+        "url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-marietta",
+        "name": "Bellhaven of Marietta",
+        "address": "805 Colegate Dr",
+        "city": "Marietta",
+        "state": "OH",
+        "zip": "45750",
+        "care_offerings": [
+          "Short-Term Rehabilitation & Nursing"
+        ],
+        "phone": "(614) 337-1967",
+        "administrator": "Rosa Dietz",
+        "page_notes": ""
+      },
+      "account": {
+        "account_id": "0017E7DF42855EB830",
+        "name": "Bellhaven of Marietta",
+        "parent_name": "Bellhaven Senior Living (Parent Account)",
+        "billing_street": "805 Colegate Dr",
+        "billing_city": "Marietta",
+        "billing_state": "OH",
+        "billing_zip": "45750",
+        "care_type": "Skilled Nursing",
+        "status": "Inactive",
+        "lifetime_revenue": 0,
+        "outstanding_ar": 0,
+        "chow_current_account": "",
+        "duplicate_of_account": "",
+        "note": "2026-12-01: approval reverted in review app; account created in error, do not use."
+      },
+      "survivor": {
+        "account_id": "001A93908AB98C1936",
+        "name": "Bellhaven of Marietta",
+        "parent_name": "Bellhaven Senior Living (Parent Account)",
+        "billing_street": "805 Colegate Dr",
+        "billing_city": "Marietta",
+        "billing_state": "OH",
+        "billing_zip": "45750",
+        "care_type": "Skilled Nursing",
+        "status": "Active",
+        "lifetime_revenue": 0,
+        "outstanding_ar": 0,
+        "chow_current_account": "",
+        "duplicate_of_account": "",
+        "note": "2026-11-30: CHOW from Cedar Trail Communities (Parent Account). Prior account 001A34WFSUYHCRBLFT preserved for billing."
+      },
+      "evidence": [
+        "Website: Bellhaven of Marietta \u2014 805 Colegate Dr, Marietta, OH 45750 \u2014 Short-Term Rehabilitation & Nursing (https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-marietta)",
+        "Same facility as surviving account Bellhaven of Marietta (001A93908AB98C1936, parent: Bellhaven Senior Living (Parent Account)). Address: street match (100%), zip match; name similarity 100%",
+        "Loser parent: Bellhaven Senior Living (Parent Account). Both under Bellhaven \u2014 straight duplicate record.",
+        "Survivor chosen by: Bellhaven parent > has billing history > Active > closest name/address."
+      ],
+      "actions": [
+        {
+          "op": "patch",
+          "account_id": "0017E7DF42855EB830",
+          "fields": {
+            "duplicate_of_account": "001A93908AB98C1936",
+            "status": "Inactive",
+            "note": "2026-12-01: approval reverted in review app; account created in error, do not use. | 2026-12-01: duplicate of 001A93908AB98C1936 (Bellhaven of Marietta, 805 Colegate Dr). Parent left unchanged to preserve history."
+          }
+        }
+      ],
+      "generated": "2026-12-01"
+    },
+    "before": {
+      "0017E7DF42855EB830": {
+        "duplicate_of_account": "",
+        "status": "Inactive",
+        "note": "2026-12-01: approval reverted in review app; account created in error, do not use."
+      }
+    },
+    "log": [
+      "patched 0017E7DF42855EB830: duplicate_of_account, status, note"
+    ],
+    "created": [],
+    "why": "Stray account left by an undone CHOW approval during testing; not part of the original 45-item analysis."
+  }
+}
