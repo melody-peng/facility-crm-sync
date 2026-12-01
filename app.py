@@ -30,13 +30,30 @@ def save(path, obj):
     os.replace(tmp, path)
 
 
-def execute(actions):
-    """Run a proposal's actions in order. `$new` is replaced with the id of the account created earlier."""
-    refs, log, created = {}, [], []
+def previously_created(key):
+    """Accounts an earlier, since-undone approval of this proposal created (and Undo deactivated)."""
+    ids = []
+    for u in load("data/undo_log.json", []):
+        if u.get("key") == key:
+            o = u.get("original") or {}
+            ids = o.get("created") or [l.split()[1] for l in o.get("log", []) if l.startswith("created ")] or ids
+    return list(ids)
+
+
+def execute(actions, reuse=None):
+    """Run a proposal's actions in order. `$new` is replaced with the id of the account created earlier.
+    If this proposal was approved before and undone, reactivate that account instead of creating a second copy."""
+    refs, log, created, reuse = {}, [], [], list(reuse or [])
     for a in actions:
         fields = {k: (refs.get(v[1:], v) if isinstance(v, str) and v.startswith("$") else v)
                   for k, v in a["fields"].items()}
-        if a["op"] == "create":
+        if a["op"] == "create" and reuse:
+            new_id = reuse.pop(0)
+            crm.patch(new_id, fields)  # fields include status Active + a fresh note
+            refs[a["ref"]] = new_id
+            created.append(new_id)
+            log.append(f"reactivated {new_id} (created by an earlier, undone approval)")
+        elif a["op"] == "create":
             res = crm.create(fields)
             new_id = res.get("account_id") or (res.get("data") or {}).get("account_id")
             if not new_id:
@@ -322,7 +339,7 @@ def decide():
         if decision == "approved":
             try:
                 rec["before"] = snapshot_before(p["actions"])
-                rec["log"], rec["created"] = execute(p["actions"])
+                rec["log"], rec["created"] = execute(p["actions"], reuse=previously_created(key))
             except Exception as e:  # don't record a decision if the write failed
                 return redirect(url_for("index", msg=f"ERROR applying {p['title']}: {e}"))
         decided[key] = rec
