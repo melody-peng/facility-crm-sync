@@ -138,7 +138,7 @@ def field_diffs(loc, a):
     return diffs
 
 
-def build(locations, accounts):
+def build(locations, accounts, with_contacts=True):
     by_id = {a["account_id"]: a for a in accounts}
     parents = {a["account_id"]: a["name"] for a in accounts if a["name"].endswith("(Parent Account)")}
     proposals, matched_ids = [], set()
@@ -175,7 +175,7 @@ def build(locations, accounts):
         live.sort(key=lambda t: survivor_rank(loc, t[0]), reverse=True)
         surv, surv_why = live[0]
         ev = [site_ev, f"Matched CRM account {surv['name']} ({surv['account_id']}): {surv_why}"]
-        cs = crm.contacts(surv["account_id"])
+        cs = crm.contacts(surv["account_id"]) if with_contacts else []
         if cs:
             ev.append("Contacts: " + "; ".join(f"{c['name']} <{c['email']}>" for c in cs))
 
@@ -248,7 +248,7 @@ def build(locations, accounts):
               "No matching community on the Bellhaven website (directory, homepage, or direct slug)."]
         others = [o for o in accounts if o["account_id"] != a["account_id"] and address_match(
             {"address": a["billing_street"], "zip": a["billing_zip"], "city": a["billing_city"], "state": a["billing_state"]}, o)[0]]
-        cs = crm.contacts(a["account_id"])
+        cs = crm.contacts(a["account_id"]) if with_contacts else []
         if cs:
             ev.append("Contacts: " + "; ".join(f"{c['name']} <{c['email']}>" for c in cs))
         if others:

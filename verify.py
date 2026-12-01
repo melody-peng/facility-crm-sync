@@ -66,7 +66,8 @@ def run():
 
     # --- 3. Completeness: what would the matcher still propose? ---
     locations = json.load(open("data/locations.json"))
-    remaining = [p for p in match.build(locations, live) if p["type"] != "confident_match"]
+    built = match.build(locations, live, with_contacts=False)  # contacts are evidence only; skip the extra API calls
+    remaining = [p for p in built if p["type"] != "confident_match"]
     rejected = {k for k, d in decisions.items() if d["decision"] == "rejected"}
     undecided = [p for p in remaining if p["key"] not in decisions]
     for p in remaining:
@@ -74,7 +75,7 @@ def run():
             ok.append(f"NOTE     still differs but you rejected it: {p['title']}")
     for p in undecided:
         problems.append(f"TODO     not yet decided: {p['title']}")
-    confident = sum(1 for p in match.build(locations, live) if p["type"] == "confident_match")
+    confident = sum(1 for p in built if p["type"] == "confident_match")
     bh_active = sum(1 for a in live if a["parent_id"] == crm.BELLHAVEN_PARENT and a["status"] == "Active"
                     and not a.get("chow_current_account") and not a.get("duplicate_of_account"))
     return {"ok": ok, "problems": problems, "failures": [p for p in problems if not p.startswith("TODO")], "correct": confident, "total": len(locations),
